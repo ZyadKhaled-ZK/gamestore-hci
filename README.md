@@ -7,10 +7,11 @@
 <div align="center">
   <img src="media/badge-hci.png" alt="HCI Term Project · 2026" height="30">
   <img src="media/badge-figma.png" alt="Prototype: Figma demo1" height="30">
+  <img src="media/badge-live.png" alt="Live on GitHub Pages" height="30">
+  <br>
   <img src="media/badge-frames.png" alt="Frames: 5" height="30">
   <img src="media/badge-tasks.png" alt="Tasks: 7" height="30">
   <img src="media/badge-selftest.png" alt="Self-test: n = 2" height="30">
-  <img src="media/badge-live.png" alt="Live on GitHub Pages" height="30">
 </div>
 
 <br>
