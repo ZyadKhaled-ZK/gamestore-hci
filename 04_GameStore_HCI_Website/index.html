@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GameStore — Usability test &amp; heuristic evaluation · HCI Term Project</title>
+<meta name="description" content="GameStore, a mobile game store prototype in Figma file demo1: usability self-test (n = 2, seven tasks, five frames) and heuristic evaluation with Nielsen's 10 heuristics and Shneiderman's 8 Golden Rules.">
+<meta name="theme-color" content="#0B0E13">
+<meta property="og:title" content="GameStore — Usability test &amp; heuristic evaluation">
+<meta property="og:description" content="Five demo1 frames, seven tasks, two rulebooks. HCI Term Project · December 2026.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" as="image" href="assets/screen_store.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}.chart-noscript{display:block}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="pager" role="group" aria-label="Page navigation">
+  <button class="pager-btn" id="pagePrev" type="button" aria-label="Previous page">
+    <span aria-hidden="true">←</span><span class="pager-lbl">Prev</span>
+  </button>
+  <span class="pager-now" aria-hidden="true"><b id="pageNow">01</b><i>/</i>09</span>
+  <button class="pager-btn" id="pageNext" type="button" aria-label="Next page">
+    <span class="pager-lbl">Next</span><span aria-hidden="true">→</span>
+  </button>
+  <span class="pager-sep" aria-hidden="true"></span>
+  <button class="pager-btn pager-fs" id="fsToggle" type="button" aria-label="Present" aria-pressed="false">
+    <svg class="fs-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+      <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="pager-lbl" id="fsLabel">Present</span>
+  </button>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#cover" aria-label="GameStore — back to the cover">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">GameStore</span>
+    <span class="brand-sub">HCI Term Project · 2026</span>
+  </a>
+  <div class="topbar-right">
+    <span class="counter" aria-hidden="true"><b id="curNo">01</b><i>/</i><span>09</span></span>
+    <button class="index-btn" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexOverlay">
+      <span class="index-btn-lines" aria-hidden="true"><i></i><i></i></span>
+      <span>Index</span>
+    </button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+  <ol>
+    <li><a href="#cover" data-rail><span class="rail-label">Cover</span><span class="rail-no">01</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#prototype" data-rail><span class="rail-label">The prototype</span><span class="rail-no">02</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#tasks" data-rail><span class="rail-label">Seven tasks</span><span class="rail-no">03</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#timing" data-rail><span class="rail-label">Time &amp; SEQ</span><span class="rail-no">04</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#sus" data-rail><span class="rail-label">SUS</span><span class="rail-no">05</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#observations" data-rail><span class="rail-label">Observations</span><span class="rail-no">06</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#heuristics" data-rail><span class="rail-label">Heuristics</span><span class="rail-no">07</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#findings" data-rail><span class="rail-label">Findings</span><span class="rail-no">08</span><i aria-hidden="true"></i></a></li>
+    <li><a href="#takeaway" data-rail><span class="rail-label">Takeaway</span><span class="rail-no">09</span><i aria-hidden="true"></i></a></li>
+  </ol>
+</nav>
+
+<div class="index-overlay" id="indexOverlay" role="dialog" aria-modal="true" aria-labelledby="indexTitle" aria-hidden="true" inert>
+  <div class="index-inner">
+    <div class="index-head">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Contents</p>
+        <h2 class="index-title" id="indexTitle">Nine chapters, <em>one story.</em></h2>
+      </div>
+      <button class="index-close" id="indexClose" type="button">Close <kbd>Esc</kbd></button>
+    </div>
+    <ol class="index-list">
+      <li><a class="index-item" href="#cover" data-index-link><span class="ii-no">01</span><span class="ii-title">Cover</span><span class="ii-sub">GameStore — usability test &amp; heuristic evaluation</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#prototype" data-index-link><span class="ii-no">02</span><span class="ii-title">The prototype</span><span class="ii-sub">Five frames, one flow</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#tasks" data-index-link><span class="ii-no">03</span><span class="ii-title">Seven tasks</span><span class="ii-sub">One script, fixed order T1 → T7</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#timing" data-index-link><span class="ii-no">04</span><span class="ii-title">Time &amp; SEQ</span><span class="ii-sub">14 of 14 succeeded · mean 10.3 s · SEQ 6.4 / 7</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#sus" data-index-link><span class="ii-no">05</span><span class="ii-title">SUS</span><span class="ii-sub">83.8 / 100 against the 68 benchmark</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#observations" data-index-link><span class="ii-no">06</span><span class="ii-title">Observations</span><span class="ii-sub">Finding the cart · After Pay · Clear screens</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#heuristics" data-index-link><span class="ii-no">07</span><span class="ii-title">Heuristics</span><span class="ii-sub">Nielsen 3.3 / 5 · Golden Rules 3.5 / 5</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#findings" data-index-link><span class="ii-no">08</span><span class="ii-title">Findings</span><span class="ii-sub">F1–F7, three to fix first</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+      <li><a class="index-item" href="#takeaway" data-index-link><span class="ii-no">09</span><span class="ii-title">Takeaway</span><span class="ii-sub">What to keep, what to fix, what comes next</span><span class="ii-go" aria-hidden="true">→</span></a></li>
+    </ol>
+    <p class="index-foot">Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> · press <kbd>G</kbd> for this index · <kbd>Home</kbd> / <kbd>End</kbd> jump to the ends</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- =====================================================================
+     01 · COVER
+     ===================================================================== -->
+<section class="chapter hero" id="cover" data-section data-no="01" aria-labelledby="coverTitle">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow enter" style="--d:.05s"><span class="dot" aria-hidden="true"></span>HCI Term Project · December 2026</p>
+      <h1 class="hero-title enter" id="coverTitle" style="--d:.12s">Game<span class="hero-title-i">Store</span></h1>
+      <p class="hero-lede enter" style="--d:.2s">A usability test and heuristic evaluation of the <em>five demo1 frames</em> — Store, Checkout, Payment Complete, Wishlist and Library.</p>
+
+      <dl class="hero-meta enter" style="--d:.28s">
+        <div><dt>Authors</dt><dd>Zyad Khaled Mohamed Saad · Yousef Hatem Gamal</dd></div>
+        <div><dt>Course</dt><dd>HCI Term Project · Assoc. Prof. Wafaa Shalash · Figma <a href="https://www.figma.com/design/yaeeJXZFPO0kl7CCPFVKiL/demo1" target="_blank" rel="noopener">demo1 ↗</a></dd></div>
+      </dl>
+
+      <p class="hero-note enter" style="--d:.36s"><b>Data note</b> Self-test by the two authors (n = 2). No external participants.</p>
+
+      <div class="hero-cta enter" style="--d:.44s">
+        <button class="btn btn-primary" id="startPresent" type="button">Start the presentation <span aria-hidden="true">▶</span></button>
+        <button class="btn btn-ghost" type="button" data-open-index>Open index <span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+
+    <div class="hero-visual enter" style="--d:.2s" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <div class="hero-phone-wrap">
+        <div class="hero-phone">
+          <img src="assets/screen_store.png" alt="" width="780" height="1688">
+        </div>
+      </div>
+      <span class="float-chip chip-a"><b>5 frames</b><span>Store · Checkout · Complete · Wishlist · Library</span></span>
+      <span class="float-chip chip-c"><b>7 tasks</b><span>run by both authors · n = 2</span></span>
+      <div class="stamp">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stampPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+          <text><textPath href="#stampPath" startOffset="0">SELF-TEST · n = 2 · NO EXTERNAL PARTICIPANTS · </textPath></text>
+        </svg>
+        <i>✱</i>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Store</span><i>✱</i><span>Checkout</span><i>✱</i><span>Payment Complete</span><i>✱</i><span>Wishlist</span><i>✱</i><span>Library</span><i>✱</i><span>Seven tasks</span><i>✱</i><span>Self-test · n = 2</span><i>✱</i>
+      <span>Store</span><i>✱</i><span>Checkout</span><i>✱</i><span>Payment Complete</span><i>✱</i><span>Wishlist</span><i>✱</i><span>Library</span><i>✱</i><span>Seven tasks</span><i>✱</i><span>Self-test · n = 2</span><i>✱</i>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     02 · THE PROTOTYPE
+     ===================================================================== -->
+<section class="chapter frames" id="prototype" data-section data-no="02" aria-labelledby="prototypeTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">02</span><span class="ch-kicker">The prototype · Figma file demo1</span></div>
+      <h2 class="ch-title" id="prototypeTitle">Five frames, <em>one flow.</em></h2>
+      <p class="ch-lede">Figma file <b>demo1 المشروع</b> holds five product frames on Page 1. Bottom tabs move between Store, Wishlist and Library, one cart button on the Store featured card opens Checkout, and Pay opens Payment Complete. There is <b>no Cart frame</b> and <b>no Search results frame</b>.</p>
+    </header>
+
+    <div class="frames-stage">
+      <div class="frames-row" role="tablist" aria-label="The five demo1 frames">
+        <button class="frame-card is-active" id="tab-store" role="tab" aria-selected="true" aria-controls="panel-store" data-frame="store" type="button">
+          <span class="frame-no">01</span>
+          <span class="frame-shot"><img src="assets/screen_store.png" width="780" height="1688" alt="Store frame: greeting, search field, category chips, featured Cyberpunk 2077 card with a cart button, Popular now row and bottom tabs."></span>
+          <span class="frame-name">Store</span>
+          <span class="frame-tag">Discovery · T1 T2</span>
+        </button>
+        <button class="frame-card" id="tab-checkout" role="tab" aria-selected="false" aria-controls="panel-checkout" data-frame="checkout" tabindex="-1" type="button">
+          <span class="frame-no">02</span>
+          <span class="frame-shot"><img src="assets/screen_checkout.png" width="780" height="1688" loading="lazy" alt="Checkout frame (frame name Payment): contact details, saved Visa ending 4242, delivery note, order summary of 3 items with total $69.97 and a Pay $69.97 button."></span>
+          <span class="frame-name">Checkout</span>
+          <span class="frame-tag">Frame “Payment” · T5 T6</span>
+        </button>
+        <button class="frame-card" id="tab-complete" role="tab" aria-selected="false" aria-controls="panel-complete" data-frame="complete" tabindex="-1" type="button">
+          <span class="frame-no">03</span>
+          <span class="frame-shot"><img src="assets/screen_complete.png" width="780" height="1688" loading="lazy" alt="Payment Complete frame: a large lime circle with a black tick, the heading Payment Complete and a full-width lime Go Back button on a near-black background."></span>
+          <span class="frame-name">Payment Complete</span>
+          <span class="frame-tag">Confirmation · T6 T7</span>
+        </button>
+        <button class="frame-card" id="tab-wishlist" role="tab" aria-selected="false" aria-controls="panel-wishlist" data-frame="wishlist" tabindex="-1" type="button">
+          <span class="frame-no">04</span>
+          <span class="frame-shot"><img src="assets/screen_wishlist.png" width="780" height="1688" loading="lazy" alt="Wishlist frame: three saved games (Deadlock, Zelda, Lowkey Evil) with genre, rating, price and a heart control; bottom tabs."></span>
+          <span class="frame-name">Wishlist</span>
+          <span class="frame-tag">Saved games · T3</span>
+        </button>
+        <button class="frame-card" id="tab-library" role="tab" aria-selected="false" aria-controls="panel-library" data-frame="library" tabindex="-1" type="button">
+          <span class="frame-no">05</span>
+          <span class="frame-shot"><img src="assets/screen_library.png" width="780" height="1688" loading="lazy" alt="Library frame: 12 games with 3 installed, a Continue playing card for Shadow Protocol at 24.6 hrs, and the All games list."></span>
+          <span class="frame-name">Library</span>
+          <span class="frame-tag">Owned games · T4 T5</span>
+        </button>
+      </div>
+
+      <div class="frames-main">
+        <figure class="frame-big">
+          <button class="frame-big-phone" id="frameBigBtn" type="button" aria-label="Enlarge the Store screen">
+            <img id="frameBig" src="assets/screen_store.png" alt="" width="780" height="1688">
+            <span class="phone-zoom" aria-hidden="true">⤢ Enlarge</span>
+          </button>
+          <figcaption id="frameBigCap" aria-live="polite">01 / 05 · <b>Store</b></figcaption>
+        </figure>
+        <div class="frame-detail" id="frameDetail">
+        <div class="frame-panel" id="panel-store" role="tabpanel" aria-labelledby="tab-store" data-panel="store">
+          <div class="fp-head">
+            <span class="fp-index">01 / 05</span>
+            <h3 class="fp-name">Store</h3>
+            <span class="fp-frame">frame “Store”</span>
+          </div>
+          <p class="fp-role">Entry point and discovery: greeting, search, category chips, the featured Cyberpunk 2077 card with its cart button, the Popular now grid and the bottom tabs.</p>
+          <div class="fp-tasks"><span>Used by</span><a class="task-chip" href="#tasks">T1</a><a class="task-chip" href="#tasks">T2</a></div>
+        </div>
+        <div class="frame-panel" id="panel-checkout" role="tabpanel" aria-labelledby="tab-checkout" data-panel="checkout" hidden>
+          <div class="fp-head">
+            <span class="fp-index">02 / 05</span>
+            <h3 class="fp-name">Checkout</h3>
+            <span class="fp-frame">frame “Payment”</span>
+          </div>
+          <p class="fp-role">Review and pay: saved contact, saved Visa •••• 4242 (expires 8/28), delivery note, order summary of 3 items, total $69.97 and the Pay $69.97 button.</p>
+          <div class="fp-tasks"><span>Used by</span><a class="task-chip" href="#tasks">T5</a><a class="task-chip" href="#tasks">T6</a></div>
+        </div>
+        <div class="frame-panel" id="panel-complete" role="tabpanel" aria-labelledby="tab-complete" data-panel="complete" hidden>
+          <div class="fp-head">
+            <span class="fp-index">03 / 05</span>
+            <h3 class="fp-name">Payment Complete</h3>
+            <span class="fp-frame">frame “Payment Complete”</span>
+          </div>
+          <p class="fp-role">Confirmation after Pay: a large lime tick, the bold white “Payment Complete” heading and one full-width lime Go Back button. No order number, items, total, delivery note or bottom tabs.</p>
+          <div class="fp-tasks"><span>Used by</span><a class="task-chip" href="#tasks">T6</a><a class="task-chip" href="#tasks">T7</a></div>
+        </div>
+        <div class="frame-panel" id="panel-wishlist" role="tabpanel" aria-labelledby="tab-wishlist" data-panel="wishlist" hidden>
+          <div class="fp-head">
+            <span class="fp-index">04 / 05</span>
+            <h3 class="fp-name">Wishlist</h3>
+            <span class="fp-frame">frame “Wishlist”</span>
+          </div>
+          <p class="fp-role">Saved games: Deadlock, Zelda and Lowkey Evil, each with genre, rating, price and a heart control. No Add to cart or Buy action on the cards.</p>
+          <div class="fp-tasks"><span>Used by</span><a class="task-chip" href="#tasks">T3</a></div>
+        </div>
+        <div class="frame-panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" data-panel="library" hidden>
+          <div class="fp-head">
+            <span class="fp-index">05 / 05</span>
+            <h3 class="fp-name">Library</h3>
+            <span class="fp-frame">frame “Library”</span>
+          </div>
+          <p class="fp-role">Owned games: 12 games, 3 installed, a Continue playing card for Shadow Protocol (24.6 hrs) and the All games list of four titles.</p>
+          <div class="fp-tasks"><span>Used by</span><a class="task-chip" href="#tasks">T4</a><a class="task-chip" href="#tasks">T5</a></div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="flow-legend" data-reveal data-stagger>
+      <li data-reveal><span class="fl-k">Bottom tabs</span><b>Store ↔ Wishlist ↔ Library</b><span>three tabs, one per screen</span></li>
+      <li data-reveal><span class="fl-k">Cart button</span><b>Store featured card → Checkout</b><span>the only route to Checkout</span></li>
+      <li data-reveal><span class="fl-k">Pay $69.97</span><b>Checkout → Payment Complete</b><span>no busy state in between</span></li>
+      <li data-reveal><span class="fl-k">Go Back</span><b>Payment Complete → <i>?</i></b><span>no visible destination</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     03 · SEVEN TASKS
+     ===================================================================== -->
+<section class="chapter tasks" id="tasks" data-section data-no="03" aria-labelledby="tasksTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">03</span><span class="ch-kicker">Method · Think-aloud self-test</span></div>
+      <h2 class="ch-title" id="tasksTitle">Seven tasks, <em>one script.</em></h2>
+      <p class="ch-lede">Fixed order <b>T1 → T7</b>, the same wording every time, time limits of 60–90 seconds. Each author ran all seven tasks once: <b>2 × 7 = 14 attempts</b>.</p>
+    </header>
+
+    <div class="tasks-grid">
+      <aside class="aside-stack" data-stagger>
+        <div class="info-card" data-reveal>
+          <h3>Testers — n = 2</h3>
+          <p><b>Zyad and Yousef</b>, the authors who designed demo1. Each ran T1–T7 once and both did every role: tester, moderator and note-taker. No external participants.</p>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>What we measured</h3>
+          <p>Success or failure · time on task (s) · SEQ 1–7 after each task · SUS 0–100 after all seven · heuristic score 1–5.</p>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>Targets fixed in advance</h3>
+          <div class="chips">
+            <span class="chip">Success ≥ 80%</span>
+            <span class="chip">Mean time ≤ 40 s</span>
+            <span class="chip">SEQ ≥ 5.5</span>
+            <span class="chip">SUS ≥ 68</span>
+            <span class="chip">Heuristics ≥ 4.0</span>
+          </div>
+          <p class="ic-foot">Each attempt is a success or a failure / timeout. Limits: 60 s for most tasks, 75 s for T4, 90 s for T5.</p>
+        </div>
+      </aside>
+
+      <ol class="task-list" data-stagger>
+        <li class="task" data-reveal>
+          <span class="task-id">T1</span>
+          <div class="task-main">
+            <h3>Featured deal check</h3>
+            <p>From the Store home, find the featured game and tell the facilitator its sale price and its original price.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Store</span><span class="pill">60 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Identifies Cyberpunk 2077; reports the $19.99 sale price and the $29.99 original price (−33%).</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T2</span>
+          <div class="task-main">
+            <h3>Popular-now lookup</h3>
+            <p>In Popular now, find Call of duty and tell the facilitator its price and its rating.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Store</span><span class="pill">60 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Locates Call of duty; reports $4.99 and a rating of ★ 4.4.</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T3</span>
+          <div class="task-main">
+            <h3>Highest-priced wishlist item</h3>
+            <p>Look at your Wishlist and tell the facilitator which game costs the most and what it costs.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Wishlist</span><span class="pill">60 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Identifies Lowkey Evil as the most expensive item at $24.99.</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T4</span>
+          <div class="task-main">
+            <h3>Installed games &amp; continue playing</h3>
+            <p>In your Library, tell the facilitator how many games are installed on this PC, and which game is in Continue playing and for how long it has been played.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Library</span><span class="pill">75 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Reports 3 installed (of 12 games) and Shadow Protocol — 24.6 hrs played.</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T5</span>
+          <div class="task-main">
+            <h3>Review order before paying</h3>
+            <p>Go to Checkout, review the order summary, and tell the facilitator how many items are in the order and the total amount.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Library → Checkout</span><span class="pill">90 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Reaches Checkout; reports 3 items (Neon Drift, Shadow Protocol, Pixel Farm) and a total of $69.97.</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T6</span>
+          <div class="task-main">
+            <h3>Pay with saved card</h3>
+            <p>Pay for the order with the saved Visa card ending 4242 and tell the facilitator the amount shown on the Pay button.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Checkout</span><span class="pill">60 s</span></div>
+            <p class="task-crit"><b>Pass if</b>Confirms Visa •••• 4242 is selected, taps Pay $69.97, reports $69.97, and the Payment Complete screen appears.</p>
+          </div>
+        </li>
+        <li class="task" data-reveal>
+          <span class="task-id">T7</span>
+          <div class="task-main">
+            <h3>Check the payment confirmation</h3>
+            <p>Your payment has gone through. Tell the facilitator what this screen confirms and which control you would press to return to shopping.</p>
+          </div>
+          <div class="task-right">
+            <div class="task-side"><span class="pill pill-start">Start · Payment Complete</span><span class="pill">60 s</span></div>
+            <p class="task-crit"><b>Pass if</b>States that the payment is complete and names Go Back as the way back.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     04 · TIME & SEQ
+     ===================================================================== -->
+<section class="chapter timing" id="timing" data-section data-no="04" aria-labelledby="timingTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">04</span><span class="ch-kicker">Results · Self-test (n = 2)</span></div>
+      <h2 class="ch-title" id="timingTitle">Fast everywhere <em>but the cart.</em></h2>
+      <p class="ch-lede">All 14 attempts succeeded, every task inside its time limit. <b>T5</b> — the only task that starts in Library and ends at Checkout — was the slowest and the least liked.</p>
+    </header>
+
+    <div class="chart-card" data-reveal>
+      <div class="chart-top">
+        <h3>Mean time and perceived ease, task by task</h3>
+        <span class="chart-meta">n = 2 · hover a task <span class="chart-swipe">· swipe →</span></span>
+      </div>
+      <div class="chart-host" id="timingChart" role="img" aria-label="Chart of mean time on task in seconds and mean SEQ per task for T1 to T7. T5 is slowest at 19.0 seconds and SEQ 5.5; T7 is fastest at 6.1 seconds and SEQ 6.0. The full data table follows below."></div>
+      <div class="chart-tip" id="chartTip" aria-hidden="true"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw sw-lime"></i>Mean time (s)</span>
+        <span><i class="sw sw-coral"></i>Slowest task — T5</span>
+        <span><i class="sw sw-line"></i>Mean SEQ (1–7)</span>
+        <span><i class="sw sw-dash"></i>SEQ target 5.5</span>
+      </div>
+      <noscript><p class="chart-noscript">JavaScript is off, so the chart is not drawn. The table below lists the same numbers.</p></noscript>
+      <details class="data-table">
+        <summary>Show the data table</summary>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">Z (s)</th><th scope="col">Y (s)</th><th scope="col">Mean (s)</th><th scope="col">SEQ Z / Y</th><th scope="col">Mean SEQ</th><th scope="col">Outcome Z / Y</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">T1 Featured deal check</th><td>7.5</td><td>8.2</td><td>7.9</td><td>7 / 6</td><td>6.5</td><td>S / S</td></tr>
+              <tr><th scope="row">T2 Popular-now lookup</th><td>11.0</td><td>9.4</td><td>10.2</td><td>7 / 6</td><td>6.5</td><td>S / S</td></tr>
+              <tr><th scope="row">T3 Highest-priced wishlist item</th><td>10.5</td><td>12.0</td><td>11.3</td><td>7 / 7</td><td>7.0</td><td>S / S</td></tr>
+              <tr><th scope="row">T4 Installed games &amp; continue playing</th><td>9.8</td><td>11.6</td><td>10.7</td><td>7 / 6</td><td>6.5</td><td>S / S</td></tr>
+              <tr class="row-hot"><th scope="row">T5 Review order before paying</th><td>16.5</td><td>21.4</td><td>19.0</td><td>6 / 5</td><td>5.5</td><td>S / S</td></tr>
+              <tr><th scope="row">T6 Pay with saved card</th><td>6.4</td><td>7.8</td><td>7.1</td><td>7 / 6</td><td>6.5</td><td>S / S</td></tr>
+              <tr><th scope="row">T7 Check the payment confirmation</th><td>5.4</td><td>6.8</td><td>6.1</td><td>6 / 6</td><td>6.0</td><td>S / S</td></tr>
+              <tr class="row-all"><th scope="row">All tasks (14 attempts)</th><td>9.6</td><td>11.0</td><td>10.3</td><td>—</td><td>6.4</td><td>14 / 14 S</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="note-pair" data-stagger>
+      <article class="mini-note is-hot" data-reveal>
+        <span class="mn-tag">Slowest · T5 · 19.0 s · SEQ 5.5</span>
+        <p>Review order before paying. Y took <b>21.4 s</b> (SEQ 5), Z <b>16.5 s</b> (SEQ 6). Yousef looked in the bottom tabs for a cart before using the Store cart button. <a href="#findings">Links to F1 →</a></p>
+      </article>
+      <article class="mini-note is-fast" data-reveal>
+        <span class="mn-tag">Fastest · T7 · 6.1 s · SEQ 6.0</span>
+        <p>Check the payment confirmation. Both testers read the lime tick and “Payment Complete” as success at once — then looked for order details the screen does not show. <a href="#findings">Links to F4 →</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     05 · SUS
+     ===================================================================== -->
+<section class="chapter sus" id="sus" data-section data-no="05" aria-labelledby="susTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">05</span><span class="ch-kicker">Results · Post-test questionnaire</span></div>
+      <h2 class="ch-title" id="susTitle">Above the benchmark — <em>with a caveat.</em></h2>
+      <p class="ch-lede">System Usability Scale after all seven tasks: both testers scored <b>above the 68 benchmark</b>. Both designed the prototype, so read it as an optimistic check.</p>
+    </header>
+
+    <div class="sus-grid">
+      <div class="gauge-card" data-reveal>
+        <div class="gauge-host">
+          <svg viewBox="0 0 320 212" role="img" aria-label="Gauge of the mean SUS score: 83.8 out of 100, above the 68 benchmark.">
+            <path class="g-track" d="M30 190 A130 130 0 0 1 290 190" pathLength="100"/>
+            <path class="g-prog" d="M30 190 A130 130 0 0 1 290 190" pathLength="100"/>
+            <line class="g-bench" x1="220.0" y1="95.4" x2="238.2" y2="66.7"/>
+            <text class="g-bench-t" x="244" y="72">68 benchmark</text>
+            <text class="g-end" x="18" y="208" text-anchor="start">0</text>
+            <text class="g-end" x="302" y="208" text-anchor="end">100</text>
+          </svg>
+          <div class="gauge-value">
+            <b><span data-count="83.8" data-dec="1">0.0</span></b>
+            <span>/ 100</span>
+          </div>
+        </div>
+        <p class="gauge-cap">Mean SUS · Z 85.0 · Y 82.5</p>
+      </div>
+
+      <div class="sus-side">
+        <div class="sus-card" data-reveal>
+          <h3>Per tester</h3>
+          <div class="sus-bars">
+            <div class="sus-row">
+              <span class="sus-who"><b>Z</b> Zyad · author</span>
+              <span class="sus-track"><i style="--w:85; --d:.15s"></i><b class="sus-bench" aria-hidden="true"></b></span>
+              <span class="sus-val">85.0</span>
+            </div>
+            <div class="sus-row">
+              <span class="sus-who"><b>Y</b> Yousef · author</span>
+              <span class="sus-track"><i style="--w:82.5; --d:.3s"></i><b class="sus-bench" aria-hidden="true"></b></span>
+              <span class="sus-val">82.5</span>
+            </div>
+            <div class="sus-axis" aria-hidden="true">
+              <span class="ax-0">0</span>
+              <span class="ax-68">68 benchmark</span>
+              <span class="ax-100">100</span>
+            </div>
+          </div>
+          <p class="sus-note">Ten SUS statements, rated 1–5 after the seven tasks and converted to a 0–100 score. Both scores agree and both sit clear of the benchmark.</p>
+        </div>
+        <aside class="caveat" data-reveal>
+          <span class="caveat-k">Caveat</span>
+          <p>Both testers designed the screens, so an <b>83.8</b> shows the method works and the flow reads well — it is not how new users would score. An independent sample is the next step.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     06 · OBSERVATIONS
+     ===================================================================== -->
+<section class="chapter observations" id="observations" data-section data-no="06" aria-labelledby="obsTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">06</span><span class="ch-kicker">Qualitative observations</span></div>
+      <h2 class="ch-title" id="obsTitle">What the self-test <em>showed.</em></h2>
+      <p class="ch-lede">Recorded by the two authors while each ran the seven tasks once (n = 2). Two moments cost time or trust; everything else read first time.</p>
+    </header>
+
+    <div class="obs-grid" data-stagger>
+      <article class="obs is-issue" data-reveal>
+        <span class="obs-num" aria-hidden="true">01</span>
+        <div class="obs-tags"><span class="obs-tag">T5 · 19.0 s · SEQ 5.5</span><a class="obs-tag tag-f" href="#findings">Link · F1 →</a></div>
+        <h3>Finding the cart</h3>
+        <p>Yousef first looked in the bottom tabs for a cart before using the Store cart button; Zyad went straight to Checkout. T5 was slower for Y (<b>21.4 s, SEQ 5</b>) than for Z (<b>16.5 s, SEQ 6</b>).</p>
+      </article>
+      <article class="obs is-issue" data-reveal>
+        <span class="obs-num" aria-hidden="true">02</span>
+        <div class="obs-tags"><span class="obs-tag">T6 → T7 · 6.1 s · SEQ 6.0</span><a class="obs-tag tag-f" href="#findings">Link · F4 →</a></div>
+        <h3>After Pay</h3>
+        <p>Both read the lime tick and “Payment Complete” as success at once. Both then looked for the order number, the 3 items, the <b>$69.97</b> charge and the delivery note promised on Checkout, found none, and could not tell where <b>Go Back</b> leads.</p>
+      </article>
+      <article class="obs is-good" data-reveal>
+        <span class="obs-num" aria-hidden="true">03</span>
+        <div class="obs-tags"><span class="obs-tag">14 of 14 succeeded</span><span class="obs-tag tag-strength">Strength</span></div>
+        <h3>Clear screens</h3>
+        <p>The sale and original prices, the Call of duty rating, the most expensive wishlist item (Lowkey Evil, <b>$24.99</b>), the installed count (<b>3 of 12</b>) and Shadow Protocol’s <b>24.6 hrs</b> were all reported correctly first time.</p>
+      </article>
+      <article class="obs is-next" data-reveal>
+        <span class="obs-num" aria-hidden="true">04</span>
+        <div class="obs-tags"><span class="obs-tag">Next step</span><span class="obs-tag tag-strength">Matches the heuristic review</span></div>
+        <h3>What to fix first</h3>
+        <p>A Cart step, one shared catalogue, a Wishlist Buy action and order details on Payment Complete. The self-test and the heuristic review point to the same gaps.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     07 · HEURISTICS
+     ===================================================================== -->
+<section class="chapter heuristics" id="heuristics" data-section data-no="07" aria-labelledby="heurTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">07</span><span class="ch-kicker">Heuristic evaluation · our consensus scores</span></div>
+      <h2 class="ch-title" id="heurTitle">Two rulebooks, <em>one verdict.</em></h2>
+      <p class="ch-lede">Nielsen’s 10 usability heuristics and Shneiderman’s 8 Golden Rules, each scored 1–5 against the visible frames. Target set in the plan: <b>4.0</b>.</p>
+      <p class="ch-theory"><b>What this method is.</b> Heuristic evaluation is an expert review: we inspect the interface against known rules and note every place a rule breaks. Nielsen’s heuristics cover general usability — status, wording, control, consistency, errors, help. Shneiderman’s Golden Rules cover the interaction itself — consistency, shortcuts, feedback, closure, error handling, reversal, control, memory. We reviewed the five frames together and agreed one score per rule, then grouped the broken rules into the seven findings.</p>
+    </header>
+
+    <div class="rules-grid">
+      <div class="rule-col" data-reveal>
+        <div class="rule-head">
+          <div>
+            <h3>Nielsen’s 10 usability heuristics</h3>
+            <span class="rule-sub">Average 3.3 / 5 · target 4.0</span>
+          </div>
+          <div class="avg" aria-hidden="true"><span data-count="3.3" data-dec="1">0.0</span><span> / 5</span></div>
+        </div>
+        <ul class="rule-list" data-stagger>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">N1</span><span class="rule-name">Visibility of system status</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">N2</span><span class="rule-name">Match between system and the real world</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">N3</span><span class="rule-name">User control and freedom</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">N4</span><span class="rule-name">Consistency and standards</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">N5</span><span class="rule-name">Error prevention</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">N6</span><span class="rule-name">Recognition rather than recall</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">N7</span><span class="rule-name">Flexibility and efficiency of use</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">N8</span><span class="rule-name">Aesthetic and minimalist design</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule is-low" data-reveal style="--w:40; --c:var(--coral)"><span class="rule-code">N9</span><span class="rule-name">Help users recognise, diagnose and recover from errors</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">2</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">N10</span><span class="rule-name">Help and documentation</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+        </ul>
+      </div>
+
+      <div class="rule-col" data-reveal>
+        <div class="rule-head">
+          <div>
+            <h3>Shneiderman’s 8 Golden Rules</h3>
+            <span class="rule-sub">Average 3.5 / 5 · target 4.0</span>
+          </div>
+          <div class="avg" aria-hidden="true"><span data-count="3.5" data-dec="1">0.0</span><span> / 5</span></div>
+        </div>
+        <ul class="rule-list" data-stagger>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">G1</span><span class="rule-name">Strive for consistency</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">G2</span><span class="rule-name">Enable frequent users to use shortcuts</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">G3</span><span class="rule-name">Offer informative feedback</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">G4</span><span class="rule-name">Design dialogs to yield closure</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">G5</span><span class="rule-name">Prevent errors</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:60; --c:#C9D1DE"><span class="rule-code">G6</span><span class="rule-name">Permit easy reversal of actions</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">3</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">G7</span><span class="rule-name">Support internal locus of control</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+          <li class="rule" data-reveal style="--w:80; --c:var(--lime)"><span class="rule-code">G8</span><span class="rule-name">Reduce short-term memory load</span><span class="rule-bar"><i></i><b aria-hidden="true"></b></span><span class="rule-score">4</span></li>
+        </ul>
+        <div class="rule-foot">
+          <span class="rf-line"></span>
+          <p>Bars show score out of 5 · the amber tick marks the 4.0 target on every row.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="heur-notes" data-stagger>
+      <div class="hn is-strong" data-reveal>
+        <span class="hn-k">Strong · 4 / 5</span>
+        <p>N1, N2, N6, N8 · G3, G4, G7, G8 — status, wording, memory load and control are handled well, and Pay now ends on a clear confirmation. Closure (G4) rises to 4 with the new Payment Complete frame.</p>
+      </div>
+      <div class="hn is-weak" data-reveal>
+        <span class="hn-k">Held at 3 / 5 · weakest 2 / 5</span>
+        <p>N3, N4, N5, N7, N10 · G1, G2, G5, G6 sit at 3 because the Cart is missing and the catalogue changes between frames. Error recovery (N9) is lowest at 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     08 · FINDINGS
+     ===================================================================== -->
+<section class="chapter findings" id="findings" data-section data-no="08" aria-labelledby="findTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">08</span><span class="ch-kicker">Analysis &amp; recommendations</span></div>
+      <h2 class="ch-title" id="findTitle">Seven findings, <em>three to fix first.</em></h2>
+      <p class="ch-lede">Findings combine our self-test (n = 2) and the heuristic review; the same numbering runs as <b>V1–V7</b> in the Heuristic Evaluation Report. <b>High</b> = blocks or dead-ends a core step · <b>Medium</b> = hurts clarity or trust · <b>Low</b> = missing support states.</p>
+    </header>
+
+    <div class="find-grid">
+      <div class="find-col now">
+        <div class="find-col-head"><h3>Now</h3><span>fix first · F1–F3</span></div>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F1</span><span class="badge badge-high">High</span></div>
+          <h4>No Cart, and Checkout is hard to reach</h4>
+          <p class="ev">The only route is the cart button on the Store featured card. T5 was slowest (19.0 s) and lowest rated (SEQ 5.5); Yousef looked in the tabs first.</p>
+          <p class="fix"><b>Fix</b>Add a Cart frame (items, quantity / remove, total, Proceed to Checkout) and a cart icon with count on Store, Wishlist and Library.</p>
+          <div class="find-tags"><span class="tag ev-tag">T5 · 19.0 s · SEQ 5.5</span><span class="tag">N3</span><span class="tag">N6</span><span class="tag">G1</span><span class="tag">G5</span><span class="tag">G6</span></div>
+        </article>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F2</span><span class="badge badge-high">High</span></div>
+          <h4>Order items don’t match the Store</h4>
+          <p class="ev">Checkout lists Neon Drift, Shadow Protocol and Pixel Farm; none is in the Store catalogue.</p>
+          <p class="fix"><b>Fix</b>Use one catalogue across Store, Cart, Checkout, Wishlist and Library. Add a thumbnail and quantity to each order line.</p>
+          <div class="find-tags"><span class="tag">N2</span><span class="tag">N4</span><span class="tag">G1</span></div>
+        </article>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F3</span><span class="badge badge-high">High</span></div>
+          <h4>Wishlist cards are a dead end</h4>
+          <p class="ev">Each card has only a heart: no Add to cart or Buy; Lowkey Evil is not in the Store.</p>
+          <p class="fix"><b>Fix</b>Add Add to cart (primary) and Buy now (secondary) to each card. Keep the heart for remove with Undo.</p>
+          <div class="find-tags"><span class="tag">N7</span><span class="tag">G2</span><span class="tag">G7</span></div>
+        </article>
+      </div>
+
+      <div class="find-col next">
+        <div class="find-col-head"><h3>Next</h3><span>F4–F6</span></div>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F4</span><span class="badge badge-med">Medium</span></div>
+          <h4>Payment Complete is bare, and Go Back is unclear</h4>
+          <p class="ev">Pay opens a confirmation with a tick and a heading, but the screen shows no order number, 3 items, $69.97 paid or delivery note — and Go Back has no visible destination (T7 6.1 s, SEQ 6.0).</p>
+          <p class="fix"><b>Fix</b>Show order number, 3 items, $69.97 paid, delivery status and a receipt; label Go Back as Continue shopping (to Store) and add View in Library; add a busy state on Pay.</p>
+          <div class="find-tags"><span class="tag ev-tag">T7 · 6.1 s · SEQ 6.0</span><span class="tag">N1</span><span class="tag">N5</span><span class="tag">G3</span><span class="tag">G4</span></div>
+        </article>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F5</span><span class="badge badge-med">Medium</span></div>
+          <h4>Copy looks unfinished</h4>
+          <p class="ev">“labubu rundd”, genre “run &amp;”, “Checkie &amp;” and uneven casing (“Call of duty”, “find your next game”).</p>
+          <p class="fix"><b>Fix</b>Proofread all copy, use Title Case and real genre names, replace placeholder titles.</p>
+          <div class="find-tags"><span class="tag">N2</span><span class="tag">N4</span><span class="tag">N8</span></div>
+        </article>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F6</span><span class="badge badge-med">Medium</span></div>
+          <h4>The saved Visa cannot be changed or added</h4>
+          <p class="ev">Only Contact Details has a Change action.</p>
+          <p class="fix"><b>Fix</b>Add Change on the Payment Method row: card picker and Add new card; show the chosen card’s last four digits.</p>
+          <div class="find-tags"><span class="tag">N3</span><span class="tag">G7</span></div>
+        </article>
+      </div>
+
+      <div class="find-col later">
+        <div class="find-col-head"><h3>Later</h3><span>F7</span></div>
+        <article class="find" data-reveal>
+          <div class="find-top"><span class="find-id">F7</span><span class="badge badge-low">Low</span></div>
+          <h4>No error, empty or help states</h4>
+          <p class="ev">Search, chips and See all lead to no results frame.</p>
+          <p class="fix"><b>Fix</b>Add card-error text and recovery, a short delivery/refund help link, and a Search results frame.</p>
+          <div class="find-tags"><span class="tag">N9</span><span class="tag">N10</span><span class="tag">G2</span><span class="tag">G5</span></div>
+        </article>
+        <div class="order-card" data-reveal>
+          <span class="oc-k">Order of work</span>
+          <ol>
+            <li><b>Now</b> Cart frame + cart icon with count (F1) · one catalogue (F2) · Add to cart / Buy on Wishlist, Undo (F3)</li>
+            <li><b>Next</b> Order details and a clear way back on Payment Complete, busy state on Pay (F4) · proofread copy (F5) · Change / Add card (F6)</li>
+            <li><b>Later</b> Error, empty and help states + Search results (F7)</li>
+          </ol>
+          <p class="oc-foot">After F1–F3, repeat the test with real users using the same script.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     09 · TAKEAWAY
+     ===================================================================== -->
+<section class="chapter closing" id="takeaway" data-section data-no="09" aria-labelledby="takeTitle">
+  <div class="wrap">
+    <header class="ch-head" data-reveal>
+      <div class="ch-meta"><span class="ch-no">09</span><span class="ch-kicker">Takeaway</span></div>
+      <h2 class="ch-title" id="takeTitle">What we <em>take away.</em></h2>
+      <p class="ch-lede">Five frames that read well, a missing Cart and a thin confirmation.</p>
+    </header>
+
+    <div class="take-grid" data-stagger>
+      <article class="take is-keep" data-reveal>
+        <span class="take-k"><i aria-hidden="true">✓</i> Worth keeping</span>
+        <p>Clear prices, a saved-card Checkout, a clear “Payment Complete” tick and a readable Library. <b>14 of 14</b> attempts succeeded, SEQ <b>6.4 / 7</b>, SUS <b>83.8 / 100</b> (self-test, n = 2).</p>
+      </article>
+      <article class="take is-fix" data-reveal>
+        <span class="take-k"><i aria-hidden="true">→</i> Worth fixing</span>
+        <p>No Cart and one route to Checkout (<b>T5 19.0 s, SEQ 5.5</b>), a bare confirmation with an unclear Go Back, no buy action on Wishlist, placeholder copy.</p>
+      </article>
+      <article class="take is-next" data-reveal>
+        <span class="take-k"><i aria-hidden="true">↻</i> Next round</span>
+        <p>Build <b>F1–F3 and F4</b>, then re-test T5–T7 with real users: <b>T5 ≤ 22 s, SEQ ≥ 6.0</b>.</p>
+      </article>
+    </div>
+
+    <div class="thanks" data-reveal>
+      <div class="thanks-copy">
+        <p class="thanks-k">Thank you</p>
+        <h3 class="thanks-names">Zyad Khaled Mohamed Saad <span>·</span> Yousef Hatem Gamal</h3>
+        <p class="thanks-meta">HCI Term Project · Assoc. Prof. Wafaa Shalash · December 2026</p>
+      </div>
+      <div class="thanks-actions">
+        <a class="btn btn-primary" href="#cover">Back to the cover <span aria-hidden="true">↑</span></a>
+        <a class="btn btn-ghost" href="https://www.figma.com/design/yaeeJXZFPO0kl7CCPFVKiL/demo1" target="_blank" rel="noopener">Open the prototype <span aria-hidden="true">↗</span></a>
+        <button class="btn btn-ghost" type="button" data-open-index>Open index <span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+
+    <div class="package" data-reveal>
+      <p class="pkg-k">The written package <span>· in the folder next to this site</span></p>
+      <div class="pkg-links">
+        <a href="../01_Usability_Test_Plan.pdf" target="_blank" rel="noopener"><b>01</b> Usability Test Plan <span>PDF</span></a>
+        <a href="../02_Usability_Test_Report.pdf" target="_blank" rel="noopener"><b>02</b> Usability Test Report <span>PDF</span></a>
+        <a href="../03_Heuristic_Evaluation_Report.pdf" target="_blank" rel="noopener"><b>03</b> Heuristic Evaluation Report <span>PDF</span></a>
+      </div>
+    </div>
+
+    <p class="closing-note" data-reveal"><b>Data note</b> No external participants. All numbers come from the two authors’ self-test (n = 2), seven tasks on the five demo1 frames. Because we designed the prototype, the numbers are a best case, not a user sample.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>GameStore · HCI Term Project · December 2026</span>
+    <span class="foot-mid">Prototype: Figma demo1 المشروع · Self-test by the two authors (n = 2)</span>
+    <span><a href="#cover">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<div class="viewer" id="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerName" aria-hidden="true" inert>
+  <div class="viewer-bar">
+    <div class="viewer-id">
+      <span id="viewerNo">01 / 05</span>
+      <b id="viewerName">Store</b>
+    </div>
+    <div class="viewer-actions">
+      <button class="vbtn" id="viewerPrev" type="button" aria-label="Previous frame">←</button>
+      <button class="vbtn" id="viewerNext" type="button" aria-label="Next frame">→</button>
+      <button class="vbtn vclose" id="viewerClose" type="button">Close <kbd>Esc</kbd></button>
+    </div>
+  </div>
+  <div class="viewer-stage" id="viewerStage">
+    <img id="viewerImg" src="assets/screen_store.png" alt="Store frame" width="780" height="1688">
+  </div>
+  <p class="viewer-foot">Click the screen to zoom · <kbd>←</kbd> <kbd>→</kbd> move between the five frames</p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Local tooling and editor folders
+.opencode/
+.impeccable/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary Office lock files
+~$*
+
+# Local build scripts, QA renders, working screenshots and archives
+_build/
+/assets/
+*.rar
+
+# Local environment files
+.env
+.env.*
+
+# Internal working notes
+/DESIGN.md
+/PRODUCT.md
